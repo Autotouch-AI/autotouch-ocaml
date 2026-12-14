@@ -27,7 +27,7 @@ type response = {
 
 type t = request -> (response, string) result
 
-let curl_args ~timeout_seconds ~body_file ~header_file req =
+let curl_args ~timeout_seconds ~body_file ~header_file (req : request) =
   let base =
     [ "curl"
     ; "-sS"
@@ -134,7 +134,7 @@ let write_file path content =
 let safe_remove path =
   try Sys.remove path with Sys_error _ -> ()
 
-let curl ?(timeout_seconds = 30) () req =
+let curl ?(timeout_seconds = 30) () (req : request) =
   let timeout = if timeout_seconds > 0 then timeout_seconds else 30 in
   let header_file = Filename.temp_file "autotouch-hdr-" ".txt" in
   let body_file =
