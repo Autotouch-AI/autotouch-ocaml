@@ -1,0 +1,4 @@
+(library
+ (name autotouch)
+ (public_name autotouch)
+ (libraries unix))
